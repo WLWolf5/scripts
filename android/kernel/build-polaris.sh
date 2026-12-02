@@ -100,6 +100,9 @@ else
     exit 1
 fi
 
+echo "Generating [out/arch/arm64/boot/dtb]"
+find out/arch/arm64/boot/dts -name '*.dtb' -exec cat {} + >out/arch/arm64/boot/dtb
+
 echo "Build LineageOS Kernel Successed"
 
 # Restore local version string
@@ -112,7 +115,10 @@ git clone https://github.com/liyafe1997/AnyKernel3 -b kona --single-branch --dep
 cd anykernel
 mkdir kernels
 cp ../out/arch/arm64/boot/Image kernels
-# cp ../out/arch/arm64/boot/dtb kernels
+
+# Enable flash dtb
+cp ../out/arch/arm64/boot/dtb kernels
+sed -i 's/# mv/mv/g' anykernel.sh
 
 ZIP_FILENAME=Kernel_AOSP_${TARGET_DEVICE}_$(date +'%Y%m%d_%H%M%S')_anykernel3_${GIT_COMMIT_ID}.zip
 
