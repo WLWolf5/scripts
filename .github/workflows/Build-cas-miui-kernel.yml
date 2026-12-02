@@ -43,7 +43,7 @@ env:
   DEVICE_NAME: ${{ inputs.device_name }}
   WORKDIR: ${{ github.workspace }}
   TZ: Asia/Shanghai
-  FRP_VER: 0.71.0
+  FRP_VER: 0.71.1
   OS_VER: linux
 
 jobs:
@@ -72,8 +72,8 @@ jobs:
       working-directory: ./${{ env.REPO_NAME }}
       run: |
         echo "${WORKDIR}/utils/svn.sh https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86 android-14.0.0_r75 clang-r487747c" > download.sh
-        echo "curl -LO https://gitlab.arm.com/api/v4/projects/tooling%2Fgnu-toolchains-for-arm/packages/generic/gnu-toolchain/15.3.rel1/arm-gnu-toolchain-15.3.rel1-x86_64-aarch64-none-linux-gnu.tar.xz" >> download.sh
-        echo "curl -LO https://gitlab.arm.com/api/v4/projects/tooling%2Fgnu-toolchains-for-arm/packages/generic/gnu-toolchain/15.3.rel1/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-linux-gnueabihf.tar.xz" >> download.sh
+        echo "curl -LO https://gitlab.arm.com/api/v4/projects/tooling%2Fgnu-toolchains-for-arm/packages/generic/gnu-toolchain/15.3.rel2/arm-gnu-toolchain-15.3.rel2-x86_64-aarch64-none-linux-gnu.tar.xz" >> download.sh
+        echo "curl -LO https://gitlab.arm.com/api/v4/projects/tooling%2Fgnu-toolchains-for-arm/packages/generic/gnu-toolchain/15.3.rel2/arm-gnu-toolchain-15.3.rel2-x86_64-arm-none-linux-gnueabihf.tar.xz" >> download.sh
         md5sum download.sh | cut -b -7 > cache.key
 
     - name: Cache
@@ -95,8 +95,8 @@ jobs:
         mkdir toolchain
         cd toolchain
         mv ../clang-r487747c .
-        tar -xJf ../arm-gnu-toolchain-15.3.rel1-x86_64-aarch64-none-linux-gnu.tar.xz
-        tar -xJf ../arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-linux-gnueabihf.tar.xz
+        tar -xJf ../arm-gnu-toolchain-15.3.rel2-x86_64-aarch64-none-linux-gnu.tar.xz
+        tar -xJf ../arm-gnu-toolchain-15.3.rel2-x86_64-arm-none-linux-gnueabihf.tar.xz
 
     - name: Relay SSH
       if: ${{ github.event_name == 'workflow_dispatch' && inputs.debug_enabled }}
@@ -116,12 +116,12 @@ jobs:
     - name: Build Kernel
       working-directory: ./${{ env.REPO_NAME }}
       run: |
-        cp -f ${WORKDIR}/android/kernel/build.sh .
-        chmod +x build.sh
+        cp -f ${WORKDIR}/android/kernel/build-cas.sh .
+        chmod +x build-cas.sh
         if [ inputs.ksu_enabled == "true" ]; then
-          ./build.sh ${DEVICE_NAME} ksu
+          ./build-cas.sh ${DEVICE_NAME} ksu
         else
-          ./build.sh ${DEVICE_NAME}
+          ./build-cas.sh ${DEVICE_NAME}
         fi
         echo "OUTPUT_DIR=${PWD}/output" >> $GITHUB_ENV
         echo "FILE_DATE=$(date +"%Y.%m.%d-%H%M")" >> $GITHUB_ENV
