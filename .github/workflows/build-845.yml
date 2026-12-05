@@ -86,11 +86,8 @@ jobs:
         run: |
           git clone --single-branch --depth 1 $REPO_URL
           echo "$REPO_URL" | awk -F'/' '{print "REPO_NAME="$NF}' >> $GITHUB_ENV
-          echo ${{ github.repository }} | awk -F'/' '{print "MY_REPO="$NF}' >> $GITHUB_ENV
-          mv $REPO_NAME ..
-          cd ..
-          mv $MY_REPO other
-          mv $REPO_NAME $MY_REPO
+          mv $REPO_NAME/* .
+          rm -rf $REPO_NAME
 
       - name: Apply 4.9 backport patches
         run: |
