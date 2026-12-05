@@ -297,7 +297,8 @@ build_target() {
     scripts/config --file "${OUT_DIR}/.config" \
     -e CIFS \
     -e CIFS_SMB2 \
-    -e CIFS_SMB311
+    -e CIFS_SMB311 \
+    -e CIFS_FSCACHE
 
     # 2. KernelSU configurations
     if [ "$ENABLE_KSU" -eq 1 ]; then

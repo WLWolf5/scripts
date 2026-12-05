@@ -50,7 +50,10 @@ jobs:
   build-kernel:
     name: Build ${{ github.event.inputs.device }} | KSU:${{ github.event.inputs.ksu }} | OS:${{ github.event.inputs.target_os }}
     runs-on: ubuntu-24.04
-    
+
+    permissions:
+      contents: write
+
     steps:
     - name: Checkout
       uses: actions/checkout@main
