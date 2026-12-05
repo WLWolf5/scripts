@@ -211,6 +211,7 @@ jobs:
           -e CIFS_SMB311 \
           -e CIFS_FSCACHE
           make ARCH=arm64 O=out oldconfig
+          grep -q 'CONFIG_ANON_MIN_RATIO=y' out/.config || echo 'CONFIG_ANON_MIN_RATIO=y' >> out/.config
 
       - name: Validate critical config symbols
         run: |
