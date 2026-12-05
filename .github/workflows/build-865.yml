@@ -72,6 +72,8 @@ jobs:
 
     - name: Clone source code
       run: |
+        cp android/kernel/build-865.sh /tmp
+        rm -rf *
         git clone --single-branch --depth 1 $REPO_URL temp-a
         echo "$REPO_URL" | awk -F'/' '{print "REPO_NAME="$NF}' >> $GITHUB_ENV
         mv temp-a/* .
@@ -95,7 +97,7 @@ jobs:
 
     - name: Run Build Script
       run: |
-        cp -f android/kernel/build-865.sh build_kernel.sh
+        cp -f /tmp/build-865.sh build_kernel.sh
         chmod +x build_kernel.sh
         
         ARGS="${{ github.event.inputs.device }}"
