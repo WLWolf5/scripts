@@ -84,10 +84,10 @@ jobs:
 
       - name: Clone source code
         run: |
-          git clone --single-branch --depth 1 $REPO_URL
+          git clone --single-branch --depth 1 $REPO_URL temp-a
           echo "$REPO_URL" | awk -F'/' '{print "REPO_NAME="$NF}' >> $GITHUB_ENV
-          mv $REPO_NAME/* .
-          rm -rf $REPO_NAME
+          mv temp-a/* .
+          rm -rf temp-a
 
       - name: Apply 4.9 backport patches
         run: |
